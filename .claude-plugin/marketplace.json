@@ -1,0 +1,18 @@
+{
+  "name": "cross-model-review",
+  "description": "Marketplace из одного плагина cross-model-review.",
+  "owner": {
+    "name": "Kirill Bogdanov"
+  },
+  "plugins": [
+    {
+      "name": "cross-model-review",
+      "description": "Независимая проверка документа — спецификации или плана — моделями других производителей: адвайзоры читают проект, проверяют логику по каталогу норм и спорят с автором по протоколу раундов.",
+      "version": "0.1.0",
+      "source": "./",
+      "author": {
+        "name": "Kirill Bogdanov"
+      }
+    }
+  ]
+}
