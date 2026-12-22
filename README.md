@@ -54,7 +54,7 @@
 
 ## Установка
 
-1. Плагин из GitHub. Репозиторий приватный: у git должен быть к нему доступ.
+1. Плагин из GitHub:
 
    ```sh
    claude plugin marketplace add Kir-STR/cross-model-review
@@ -132,13 +132,13 @@ advisors/agy-reviewer.md             агент AGY cross-model-reviewer
 build_index.py                       генератор norms-index.md
 docs/scenarios.md                    сценарии проверки навыка
 docs/reports/                        отчёты проверок
-docs/tasks/TASK-001.md               задание
+docs/tasks/                          задания
 ```
 
 - CLI, модели и флаги названы только в `references/advisors.md`. Чтобы сменить модель, достаточно поправить этот файл. Чтобы заменить адвайзора — его и при необходимости агента.
 - `SKILL.md` и `advisor-prompt.md` от конкретных CLI не зависят.
 - Если в корне проекта есть `.logic/auto`, навык на время обсуждения приостанавливает автопроверку запросов плагина [logic](https://github.com/Kir-STR/logic): ставит метку `.logic/pause/cross-model-review.json` на 3 часа, обновляет её в каждом раунде и снимает в конце. Запрос, которым запускают навык, logic успевает проверить до этого.
-- Каталог норм обновляется так: скопировать новую версию `spec/catalog.yaml` из репозитория Logic Checker в `references/catalog.yaml` и запустить `python build_index.py`. Для этого нужен Python 3 с PyYAML. Команда `python build_index.py --check` сообщает, устарел ли индекс. Самому навыку скрипты не нужны.
+- Каталог норм обновляется так: скопировать новую версию `spec/catalog.yaml` из репозитория Logic Checker (он закрытый) в `references/catalog.yaml` и запустить `python build_index.py`. Для этого нужен Python 3 с PyYAML. Команда `python build_index.py --check` сообщает, устарел ли индекс. Самому навыку скрипты не нужны.
 
 ## Лицензия
 
