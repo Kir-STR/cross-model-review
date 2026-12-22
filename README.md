@@ -54,12 +54,14 @@
 
 ## Установка
 
-1. Плагин из локального marketplace:
+1. Плагин из GitHub. Репозиторий приватный: у git должен быть к нему доступ.
 
    ```sh
-   claude plugin marketplace add <путь к этому репозиторию>
+   claude plugin marketplace add Kir-STR/cross-model-review
    claude plugin install cross-model-review@cross-model-review
    ```
+
+   Для разработки навыка вместо `Kir-STR/cross-model-review` укажите путь к локальному клону: новая сессия читает файлы прямо из него. Чтобы сменить источник, сначала выполните `claude plugin marketplace remove cross-model-review`. Эта команда удалит и плагин, поэтому затем поставьте его заново.
 
    Навык появится в новой сессии. Копию навыка в `~/.claude/skills/` не держите: Claude Code увидит два одинаковых навыка.
 
@@ -67,17 +69,22 @@
 
    ```sh
    mkdir -p ~/.gemini/config/agents/cross-model-reviewer
-   cp advisors/agy-reviewer.md ~/.gemini/config/agents/cross-model-reviewer/agent.md
+   cp ~/.claude/plugins/marketplaces/cross-model-review/advisors/agy-reviewer.md \
+     ~/.gemini/config/agents/cross-model-reviewer/agent.md
    ```
+
+   Если плагин поставлен из локального клона, берите `advisors/agy-reviewer.md` из него.
 
    Проверка: `agy -p ok --agent no-such-agent` завершится ошибкой и выведет список доступных агентов. В нём должен быть `cross-model-reviewer`.
 
-Обновление после изменений в репозитории (затем перезапустить сессию):
+Обновление плагина из GitHub (затем перезапустить сессию):
 
 ```sh
 claude plugin marketplace update cross-model-review
 claude plugin update cross-model-review@cross-model-review
 ```
+
+Поля `version` в манифестах нет намеренно: версией служит коммит. С постоянным номером Claude Code не увидел бы новых коммитов.
 
 Если менялся `advisors/agy-reviewer.md`, скопируйте агента заново.
 
@@ -94,7 +101,7 @@ claude plugin update cross-model-review@cross-model-review
 
 ## Чего навык не делает
 
-- Не меняет код проекта и его инструкционные файлы (`CLAUDE.md`, `AGENTS.md`, `GEMINI.md`). Меняет только проверяемый документ.
+- Не меняет код проекта и его инструкционные файлы (`CLAUDE.md`, `AGENTS.md`, `GEMINI.md`). Меняет только проверяемый документ, а если в проекте включена автопроверка logic, ещё ставит и снимает метку паузы (раздел «Как устроен»).
 - Не коммитит.
 - Не отменяет задачу. Вывод «работу начинать не стоит» — это рекомендация пользователю с обоснованием.
 - Не обходит этапы утверждения вызывающего процесса. Сводка раунда — уведомление, а не запрос согласования.
@@ -130,6 +137,7 @@ docs/tasks/TASK-001.md               задание
 
 - CLI, модели и флаги названы только в `references/advisors.md`. Чтобы сменить модель, достаточно поправить этот файл. Чтобы заменить адвайзора — его и при необходимости агента.
 - `SKILL.md` и `advisor-prompt.md` от конкретных CLI не зависят.
+- Если в корне проекта есть `.logic/auto`, навык на время обсуждения приостанавливает автопроверку запросов плагина [logic](https://github.com/Kir-STR/logic): ставит метку `.logic/pause/cross-model-review.json` на 3 часа, обновляет её в каждом раунде и снимает в конце. Запрос, которым запускают навык, logic успевает проверить до этого.
 - Каталог норм обновляется так: скопировать новую версию `spec/catalog.yaml` из репозитория Logic Checker в `references/catalog.yaml` и запустить `python build_index.py`. Для этого нужен Python 3 с PyYAML. Команда `python build_index.py --check` сообщает, устарел ли индекс. Самому навыку скрипты не нужны.
 
 ## Лицензия
