@@ -54,12 +54,14 @@
 
 ## Установка
 
-1. Плагин из локального marketplace:
+1. Плагин из GitHub. Репозиторий приватный: у git должен быть к нему доступ.
 
    ```sh
-   claude plugin marketplace add <путь к этому репозиторию>
+   claude plugin marketplace add Kir-STR/cross-model-review
    claude plugin install cross-model-review@cross-model-review
    ```
+
+   Для разработки навыка вместо `Kir-STR/cross-model-review` укажите путь к локальному клону: новая сессия читает файлы прямо из него. Чтобы сменить источник, сначала выполните `claude plugin marketplace remove cross-model-review`. Эта команда удалит и плагин, поэтому затем поставьте его заново.
 
    Навык появится в новой сессии. Копию навыка в `~/.claude/skills/` не держите: Claude Code увидит два одинаковых навыка.
 
@@ -67,17 +69,22 @@
 
    ```sh
    mkdir -p ~/.gemini/config/agents/cross-model-reviewer
-   cp advisors/agy-reviewer.md ~/.gemini/config/agents/cross-model-reviewer/agent.md
+   cp ~/.claude/plugins/marketplaces/cross-model-review/advisors/agy-reviewer.md \
+     ~/.gemini/config/agents/cross-model-reviewer/agent.md
    ```
+
+   Если плагин поставлен из локального клона, берите `advisors/agy-reviewer.md` из него.
 
    Проверка: `agy -p ok --agent no-such-agent` завершится ошибкой и выведет список доступных агентов. В нём должен быть `cross-model-reviewer`.
 
-Обновление после изменений в репозитории (затем перезапустить сессию):
+Обновление плагина из GitHub (затем перезапустить сессию):
 
 ```sh
 claude plugin marketplace update cross-model-review
 claude plugin update cross-model-review@cross-model-review
 ```
+
+Поля `version` в манифестах нет намеренно: версией служит коммит. С постоянным номером Claude Code не увидел бы новых коммитов.
 
 Если менялся `advisors/agy-reviewer.md`, скопируйте агента заново.
 
